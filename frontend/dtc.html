@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+  <meta name="theme-color" content="#ff3b5c">
+  <title>Codes Défaut - Audi A3 TDI</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700&family=Rajdhani:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  
+  <style>
+    :root {
+      --bg-primary: #0a0a0f;
+      --bg-secondary: #12121a;
+      --bg-card: rgba(20, 20, 30, 0.9);
+      --border: rgba(255, 255, 255, 0.08);
+      --text: #ffffff;
+      --text-dim: rgba(255, 255, 255, 0.5);
+      --accent: #00d4ff;
+      --red: #ff3b5c;
+      --orange: #ff9500;
+      --green: #00ff88;
+      --yellow: #ffd60a;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Rajdhani', sans-serif;
+      background: var(--bg-primary);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 1rem;
+    }
+
+    .bg-grid {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      z-index: -1;
+      background-image: 
+        linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
+      background-size: 50px 50px;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem;
+      margin-bottom: 1.5rem;
+      background: var(--bg-card);
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+
+    .back-btn {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.75rem 1.25rem;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      color: var(--text);
+      text-decoration: none;
+      font-weight: 500;
+      transition: all 0.3s;
+    }
+
+    .back-btn:hover {
+      background: rgba(255,255,255,0.1);
+      border-color: var(--accent);
+    }
+
+    h1 {
+      font-family: 'Orbitron', monospace;
+      font-size: 1.25rem;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .refresh-btn {
+      padding: 0.75rem 1.25rem;
+      background: var(--accent);
+      border: none;
+      border-radius: 8px;
+      color: #000;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+
+    .refresh-btn:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 20px rgba(0, 212, 255, 0.4);
+    }
+
+    /* Status Card */
+    .status-card {
+      display: flex;
+      justify-content: space-around;
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+      background: var(--bg-card);
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+
+    .status-item {
+      text-align: center;
+    }
+
+    .status-icon {
+      font-size: 2.5rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .status-label {
+      font-size: 0.75rem;
+      color: var(--text-dim);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .status-value {
+      font-family: 'Orbitron', monospace;
+      font-size: 1.5rem;
+      font-weight: 600;
+    }
+
+    .status-value.ok { color: var(--green); }
+    .status-value.warning { color: var(--orange); }
+    .status-value.error { color: var(--red); }
+
+    /* MIL Indicator */
+    .mil-indicator {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem;
+      padding: 1rem;
+      margin-bottom: 1.5rem;
+      border-radius: 12px;
+      font-weight: 600;
+    }
+
+    .mil-indicator.off {
+      background: rgba(0, 255, 136, 0.1);
+      border: 1px solid var(--green);
+      color: var(--green);
+    }
+
+    .mil-indicator.on {
+      background: rgba(255, 59, 92, 0.2);
+      border: 2px solid var(--red);
+      color: var(--red);
+      animation: milPulse 1s infinite;
+    }
+
+    @keyframes milPulse {
+      0%, 100% { box-shadow: 0 0 10px rgba(255, 59, 92, 0.3); }
+      50% { box-shadow: 0 0 25px rgba(255, 59, 92, 0.6); }
+    }
+
+    /* Section */
+    .section {
+      margin-bottom: 1.5rem;
+    }
+
+    .section-title {
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: var(--text-dim);
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .section-title::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+
+    /* DTC Card */
+    .dtc-card {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      padding: 1rem 1.25rem;
+      margin-bottom: 0.75rem;
+      background: var(--bg-card);
+      border-radius: 12px;
+      border-left: 4px solid var(--border);
+      transition: all 0.3s;
+    }
+
+    .dtc-card:hover {
+      transform: translateX(5px);
+      background: rgba(30, 30, 45, 0.9);
+    }
+
+    .dtc-card.high { border-left-color: var(--red); }
+    .dtc-card.medium { border-left-color: var(--orange); }
+    .dtc-card.low { border-left-color: var(--yellow); }
+
+    .dtc-code {
+      font-family: 'Orbitron', monospace;
+      font-size: 1.1rem;
+      font-weight: 600;
+      min-width: 70px;
+    }
+
+    .dtc-card.high .dtc-code { color: var(--red); }
+    .dtc-card.medium .dtc-code { color: var(--orange); }
+    .dtc-card.low .dtc-code { color: var(--yellow); }
+
+    .dtc-info {
+      flex: 1;
+    }
+
+    .dtc-description {
+      font-size: 0.95rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .dtc-severity {
+      font-size: 0.75rem;
+      color: var(--text-dim);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .dtc-icon {
+      font-size: 1.5rem;
+      opacity: 0.7;
+    }
+
+    /* Empty State */
+    .empty-state {
+      text-align: center;
+      padding: 3rem;
+      color: var(--text-dim);
+    }
+
+    .empty-state .icon {
+      font-size: 4rem;
+      margin-bottom: 1rem;
+    }
+
+    .empty-state h3 {
+      font-size: 1.25rem;
+      margin-bottom: 0.5rem;
+      color: var(--green);
+    }
+
+    /* Clear Button */
+    .clear-section {
+      text-align: center;
+      padding: 1.5rem;
+      margin-top: 2rem;
+    }
+
+    .clear-btn {
+      padding: 1rem 2rem;
+      background: linear-gradient(135deg, var(--red), #ff6b6b);
+      border: none;
+      border-radius: 12px;
+      color: white;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+
+    .clear-btn:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 30px rgba(255, 59, 92, 0.4);
+    }
+
+    .clear-btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .clear-warning {
+      font-size: 0.8rem;
+      color: var(--text-dim);
+      margin-top: 0.75rem;
+    }
+
+    /* Loading */
+    .loading {
+      text-align: center;
+      padding: 3rem;
+    }
+
+    .spinner {
+      width: 50px;
+      height: 50px;
+      border: 3px solid var(--border);
+      border-top-color: var(--accent);
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+      margin: 0 auto 1rem;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 2rem;
+      left: 50%;
+      transform: translateX(-50%) translateY(100px);
+      padding: 1rem 2rem;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      font-weight: 500;
+      opacity: 0;
+      transition: all 0.3s;
+      z-index: 1000;
+    }
+
+    .toast.show {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+    }
+
+    .toast.success { border-color: var(--green); color: var(--green); }
+    .toast.error { border-color: var(--red); color: var(--red); }
+
+    /* Simulation badge */
+    .sim-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.5rem 1rem;
+      background: rgba(255, 149, 0, 0.15);
+      border: 1px solid var(--orange);
+      border-radius: 20px;
+      font-size: 0.75rem;
+      color: var(--orange);
+      margin-left: 1rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-grid"></div>
+
+  <header>
+    <a href="/dashboard" class="back-btn">← Dashboard</a>
+    <h1>
+      🔧 Codes Défaut
+      <span class="sim-badge" id="simBadge" style="display:none;">🎮 SIMULATION</span>
+    </h1>
+    <button class="refresh-btn" onclick="loadDTC()">🔄 Actualiser</button>
+  </header>
+
+  <main id="content">
+    <div class="loading">
+      <div class="spinner"></div>
+      <p>Lecture des codes défaut...</p>
+    </div>
+  </main>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const API_URL = `http://${location.hostname || 'localhost'}:8000`;
+    
+    async function loadDTC() {
+      const content = document.getElementById('content');
+      content.innerHTML = `
+        <div class="loading">
+          <div class="spinner"></div>
+          <p>Lecture des codes défaut...</p>
+        </div>
+      `;
+
+      try {
+        const response = await fetch(`${API_URL}/api/dtc`);
+        const data = await response.json();
+        
+        if (data.simulation) {
+          document.getElementById('simBadge').style.display = 'inline-flex';
+        }
+        
+        renderDTC(data);
+      } catch (error) {
+        content.innerHTML = `
+          <div class="empty-state">
+            <div class="icon">❌</div>
+            <h3>Erreur de connexion</h3>
+            <p>Impossible de communiquer avec le véhicule</p>
+            <p style="margin-top: 1rem; font-size: 0.85rem;">${error.message}</p>
+          </div>
+        `;
+      }
+    }
+
+    function renderDTC(data) {
+      const content = document.getElementById('content');
+      const totalCodes = (data.codes?.length || 0) + (data.pending_codes?.length || 0);
+      
+      let html = `
+        <!-- Status Card -->
+        <div class="status-card">
+          <div class="status-item">
+            <div class="status-icon">🚗</div>
+            <div class="status-value ${totalCodes === 0 ? 'ok' : 'error'}">${totalCodes}</div>
+            <div class="status-label">Codes détectés</div>
+          </div>
+          <div class="status-item">
+            <div class="status-icon">⚠️</div>
+            <div class="status-value ${data.codes?.length ? 'error' : 'ok'}">${data.codes?.length || 0}</div>
+            <div class="status-label">Confirmés</div>
+          </div>
+          <div class="status-item">
+            <div class="status-icon">⏳</div>
+            <div class="status-value ${data.pending_codes?.length ? 'warning' : 'ok'}">${data.pending_codes?.length || 0}</div>
+            <div class="status-label">En attente</div>
+          </div>
+        </div>
+
+        <!-- MIL Indicator -->
+        <div class="mil-indicator ${data.mil_on ? 'on' : 'off'}">
+          <span style="font-size: 1.5rem;">🔧</span>
+          <span>Voyant moteur: ${data.mil_on ? 'ALLUMÉ' : 'ÉTEINT'}</span>
+        </div>
+      `;
+
+      // Confirmed codes
+      if (data.codes?.length > 0) {
+        html += `
+          <div class="section">
+            <div class="section-title">
+              <span>🔴 Codes confirmés</span>
+            </div>
+            ${data.codes.map(dtc => renderDTCCard(dtc)).join('')}
+          </div>
+        `;
+      }
+
+      // Pending codes
+      if (data.pending_codes?.length > 0) {
+        html += `
+          <div class="section">
+            <div class="section-title">
+              <span>🟡 Codes en attente (intermittents)</span>
+            </div>
+            ${data.pending_codes.map(dtc => renderDTCCard(dtc)).join('')}
+          </div>
+        `;
+      }
+
+      // No codes
+      if (totalCodes === 0) {
+        html += `
+          <div class="empty-state">
+            <div class="icon">✅</div>
+            <h3>Aucun code défaut</h3>
+            <p>Votre véhicule ne présente aucune anomalie détectée</p>
+          </div>
+        `;
+      }
+
+      // Clear button
+      if (totalCodes > 0) {
+        html += `
+          <div class="clear-section">
+            <button class="clear-btn" onclick="clearDTC()">
+              🗑️ Effacer tous les codes
+            </button>
+            <p class="clear-warning">
+              ⚠️ Cette action effacera les codes et réinitialisera le voyant moteur.
+              <br>Les codes reviendront si le problème persiste.
+            </p>
+          </div>
+        `;
+      }
+
+      content.innerHTML = html;
+    }
+
+    function renderDTCCard(dtc) {
+      const icons = {
+        high: '🔴',
+        medium: '🟠', 
+        low: '🟡',
+        unknown: '⚪'
+      };
+      
+      const severityLabels = {
+        high: 'Critique',
+        medium: 'Modéré',
+        low: 'Mineur',
+        unknown: 'Inconnu'
+      };
+
+      return `
+        <div class="dtc-card ${dtc.severity}">
+          <div class="dtc-code">${dtc.code}</div>
+          <div class="dtc-info">
+            <div class="dtc-description">${dtc.description}</div>
+            <div class="dtc-severity">${severityLabels[dtc.severity] || 'Inconnu'}</div>
+          </div>
+          <div class="dtc-icon">${icons[dtc.severity] || icons.unknown}</div>
+        </div>
+      `;
+    }
+
+    async function clearDTC() {
+      if (!confirm('Êtes-vous sûr de vouloir effacer tous les codes défaut ?')) {
+        return;
+      }
+
+      try {
+        const response = await fetch(`${API_URL}/api/dtc/clear`, {
+          method: 'POST'
+        });
+        const data = await response.json();
+        
+        if (data.success) {
+          showToast('Codes défaut effacés avec succès', 'success');
+          setTimeout(loadDTC, 1500);
+        } else {
+          showToast(data.error || 'Erreur lors de l\'effacement', 'error');
+        }
+      } catch (error) {
+        showToast('Erreur de connexion', 'error');
+      }
+    }
+
+    function showToast(message, type = 'success') {
+      const toast = document.getElementById('toast');
+      toast.textContent = message;
+      toast.className = `toast ${type} show`;
+      
+      setTimeout(() => {
+        toast.classList.remove('show');
+      }, 3000);
+    }
+
+    // Load on page load
+    loadDTC();
+  </script>
+</body>
+</html>
